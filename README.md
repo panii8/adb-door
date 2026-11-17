@@ -62,15 +62,19 @@ one.
 
 ### 2. On your computer
 
-Plug the phone in, accept USB debugging, and register the server with your MCP
-client. For Claude Code, in `.mcp.json`:
+Plug the phone in and accept USB debugging. You need [uv](https://docs.astral.sh/uv/)
+and `adb` (Android SDK platform-tools).
+
+**Install today: from a clone.** The package is not on PyPI yet, so `uvx adb-door`
+does not work yet. Clone this repository and point your MCP client at it. For
+Claude Code, in `.mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "myapp": {
-      "command": "uvx",
-      "args": ["adb-door"],
+      "command": "uv",
+      "args": ["run", "--quiet", "--directory", "/path/to/adb-door", "adb-door"],
       "env": {
         "ADB_DOOR_AUTHORITY": "com.example.adbdoor.door",
         "ADB_DOOR_NAME": "My App"
@@ -80,8 +84,9 @@ client. For Claude Code, in `.mcp.json`:
 }
 ```
 
-(`uvx adb-door` works once the package is published. Until then, run it from a
-clone with `uv run adb-door`.)
+Replace `/path/to/adb-door` with where you cloned it (on Windows, use forward
+slashes or doubled backslashes). Once the package is published on PyPI, the
+`command` and `args` will become `"uvx"` and `["adb-door"]`.
 
 ### Settings
 
