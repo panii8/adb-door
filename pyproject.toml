@@ -1,0 +1,29 @@
+[project]
+name = "adb-door"
+version = "0.1.0"
+description = "An MCP server that lets an AI agent call the tools an Android app declares for itself, over the USB cable (adb) and through a locked ContentProvider."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["mcp==2.2.0"]
+keywords = ["mcp", "android", "adb", "ai-agents", "contentprovider", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.scripts]
+adb-door = "adb_door.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
